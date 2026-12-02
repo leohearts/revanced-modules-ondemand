@@ -14,3 +14,6 @@ Patches: MorpheApp/patches-2.4.0.mpp
 
 CLI: MorpheApp/morphe-desktop-2.5.0-all.jar  
 [Changelog](https://github.com/MorpheApp/morphe-patches/releases/tag/v)  
+
+Skipped:  
+Patches: MorpheApp/patches-2.4.0.mpp    
