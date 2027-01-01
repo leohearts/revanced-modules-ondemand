@@ -144,8 +144,9 @@ rm -rf temp/tmp.*
 if [ -z "$(ls -A1 "${BUILD_DIR}")" ]; then abort "All builds failed."; fi
 
 log "\nInstall [Morphe MicroG](https://github.com/MorpheApp/morphe-microg/releases/latest) for non-root YouTube, YT Music and Reddit APKs"
-log "⚠️ **Non-free blob / anti-feature warning:** Morphe MicroG bundles proprietary closed-source native binaries (\`libpot.so\`, all rights reserved) and optional remote Morphe PoToken API calls. On rooted devices, prefer the Magisk/KernelSU module builds below with upstream FOSS [microG GmsCore](https://github.com/microg/GmsCore/releases/latest) (or stock GMS) instead."
-log "Use [zygisk-detach](https://github.com/j-hc/zygisk-detach/releases/latest) to detach root YouTube and YT Music modules from Play Store"
+echo "> [!WARNING]" >>"build.md"
+log "> **Non-free blob / anti-feature warning:** Morphe MicroG bundles proprietary closed-source native binaries (\`libpot.so\`, all rights reserved) and optional remote Morphe PoToken API calls. On rooted devices, prefer the Magisk/KernelSU module builds below with upstream FOSS [microG GmsCore](https://github.com/microg/GmsCore/releases/latest) (or stock GMS) instead."
+log "\nUse [zygisk-detach](https://github.com/j-hc/zygisk-detach/releases/latest) to detach root YouTube and YT Music modules from Play Store"
 log "\n[morphe-modules-ondemand](https://github.com/leohearts/revanced-modules-ondemand)\n"
 log "$(cat "$TEMP_DIR"/*-rv/changelog.md)"
 
