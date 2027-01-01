@@ -210,7 +210,16 @@ _req() {
 		mv -f "$dlp" "$op"
 	fi
 }
-req() { _req "$1" "$2" -H "User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:148.0) Gecko/20100101 Firefox/148.0"; }
+req() {
+	local args=()
+	if [ -z "${CURL-}" ]; then
+		args+=(-H "User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:148.0) Gecko/20100101 Firefox/148.0")
+	fi
+	if [ "${APKMIRROR_PROXY-}" ] && [[ "$1" == https://www.apkmirror.com/* ]]; then
+		_req "$1" "$2" --proxy "$APKMIRROR_PROXY" "${args[@]}" && return 0
+	fi
+	_req "$1" "$2" "${args[@]}"
+}
 gh_req() { _req "$1" "$2" -H "$GH_HEADER"; }
 gh_dl() {
 	if [ ! -f "$1" ]; then

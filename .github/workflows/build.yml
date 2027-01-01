@@ -14,23 +14,28 @@ jobs:
     permissions: write-all
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: "zulu"
           java-version: "21"
 
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           fetch-depth: 0
           submodules: true
 
-      # apkmirror's Cloudflare challenges the runner's stock curl/OpenSSL TLS fingerprint (403).
-      - name: Install curl-impersonate
+      # apkmirror's Cloudflare challenges the runner's stock curl TLS fingerprint and datacenter IPs (403).
+      - name: Install curl-impersonate and WARP proxy
         run: |
           mkdir -p "$RUNNER_TEMP/curl-impersonate"
-          curl -fsSL https://github.com/lexiforest/curl-impersonate/releases/download/v2.3.2/curl-impersonate-v2.3.2.x86_64-linux-gnu.tar.gz | tar xz -C "$RUNNER_TEMP/curl-impersonate"
-          echo "CURL=$RUNNER_TEMP/curl-impersonate/curl_firefox144" >> "$GITHUB_ENV"
+          curl -fsSL https://github.com/lexiforest/curl-impersonate/releases/download/v2.5.0/curl-impersonate-v2.5.0.x86_64-linux-gnu.tar.gz | tar xz -C "$RUNNER_TEMP/curl-impersonate"
+          echo "CURL=$RUNNER_TEMP/curl-impersonate/curl_firefox160" >> "$GITHUB_ENV"
+          if bash .github/warp-proxy.sh; then
+            echo "APKMIRROR_PROXY=socks5h://127.0.0.1:40000" >> "$GITHUB_ENV"
+          else
+            echo "::warning::WARP proxy unavailable; falling back to direct apkmirror requests"
+          fi
 
       - name: Update config
         if: ${{ inputs.from_ci }}
